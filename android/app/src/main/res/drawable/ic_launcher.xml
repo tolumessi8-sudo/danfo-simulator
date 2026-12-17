@@ -1,0 +1,67 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- background -->
+    <path
+        android:fillColor="#131a24"
+        android:pathData="M26,4 L82,4 A22,22 0 0 1 104,26 L104,82 A22,22 0 0 1 82,104 L26,104 A22,22 0 0 1 4,82 L4,26 A22,22 0 0 1 26,4 Z" />
+
+    <!-- road -->
+    <path
+        android:fillColor="#282a2e"
+        android:pathData="M4,78 L104,78 L104,92 L4,92 Z" />
+    <path
+        android:fillColor="#e6e6e1"
+        android:pathData="M14,83.5 L28,83.5 L28,85.5 L14,85.5 Z" />
+    <path
+        android:fillColor="#e6e6e1"
+        android:pathData="M48,83.5 L62,83.5 L62,85.5 L48,85.5 Z" />
+    <path
+        android:fillColor="#e6e6e1"
+        android:pathData="M82,83.5 L96,83.5 L96,85.5 L82,85.5 Z" />
+
+    <!-- headlight beam -->
+    <path
+        android:fillColor="#a6f0c8"
+        android:pathData="M86,54 L104,44 L104,66 Z" />
+
+    <!-- bus body -->
+    <path
+        android:fillColor="#f6c924"
+        android:pathData="M18,32 A3,3 0 0 1 21,29 L87,29 A3,3 0 0 1 90,32 L90,72 A3,3 0 0 1 87,75 L21,75 A3,3 0 0 1 18,72 Z" />
+
+    <!-- black stripe -->
+    <path
+        android:fillColor="#141e16"
+        android:pathData="M18,60 L90,60 L90,68 L18,68 Z" />
+
+    <!-- windows -->
+    <path
+        android:fillColor="#0e1216"
+        android:pathData="M24,35 A2,2 0 0 1 26,33 L37,33 A2,2 0 0 1 39,35 L39,52 A2,2 0 0 1 37,54 L26,54 A2,2 0 0 1 24,52 Z" />
+    <path
+        android:fillColor="#0e1216"
+        android:pathData="M44,35 A2,2 0 0 1 46,33 L57,33 A2,2 0 0 1 59,35 L59,52 A2,2 0 0 1 57,54 L46,54 A2,2 0 0 1 44,52 Z" />
+
+    <!-- windshield -->
+    <path
+        android:fillColor="#5a82aa"
+        android:pathData="M64,35 A2,2 0 0 1 66,33 L83,33 A2,2 0 0 1 85,35 L85,52 A2,2 0 0 1 83,54 L66,54 A2,2 0 0 1 64,52 Z" />
+
+    <!-- wheels -->
+    <path
+        android:fillColor="#101012"
+        android:pathData="M30,73 m-6,0 a6,6 0 1 0 12,0 a6,6 0 1 0 -12,0" />
+    <path
+        android:fillColor="#c8c8c8"
+        android:pathData="M30,73 m-3,0 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0" />
+    <path
+        android:fillColor="#101012"
+        android:pathData="M74,73 m-6,0 a6,6 0 1 0 12,0 a6,6 0 1 0 -12,0" />
+    <path
+        android:fillColor="#c8c8c8"
+        android:pathData="M74,73 m-3,0 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0" />
+</vector>

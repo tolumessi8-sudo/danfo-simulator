@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Danfo Simulator — MSGAMES</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #101216;
+    font-family: -apple-system, 'Segoe UI', Roboto, system-ui, sans-serif;
+    touch-action: none; user-select: none; -webkit-user-select: none; }
+  #gameCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+  /* ---------- splash ---------- */
+  #splash { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px; text-align: center;
+    background: radial-gradient(circle at 50% 38%, #1d2430 0%, #0c0e12 75%); color: #fff; }
+  #splash .logo { font-size: 20px; letter-spacing: 8px; color: #f6c924; font-weight: 800; }
+  #splash .logo span { color: #fff; }
+  #splash .title { font-size: min(11vw, 58px); font-weight: 900; letter-spacing: 2px;
+    color: #f6c924; text-shadow: 0 4px 24px rgba(246,201,36,0.45), 0 1px 0 #000; }
+  #splash .sub { font-size: 15px; color: #c8ccd4; letter-spacing: 3px; }
+  #splash .bus { width: min(70vw, 420px); height: 10px; border-radius: 6px;
+    background: repeating-linear-gradient(90deg, #f6c924 0 46px, #141210 46px 64px); opacity: .8; }
+  #splash .tap { margin-top: 26px; font-size: 21px; font-weight: 700; color: #fff;
+    animation: pulse 1.2s ease-in-out infinite; }
+  #splash .cred { position: absolute; bottom: calc(14px + env(safe-area-inset-bottom));
+    font-size: 12px; color: #737a86; letter-spacing: 1px; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  /* ---------- HUD ---------- */
+  .hud-el { position: fixed; z-index: 20; color: #fff; pointer-events: none;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+  #hudTop { top: calc(8px + env(safe-area-inset-top)); left: 12px; right: 172px;
+    display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .chip { background: rgba(10,12,16,0.55); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 20px; padding: 5px 14px; font-size: 15px; font-weight: 700; }
+  #hudMoney { color: #7CFC00; }
+  #hudPax .n { color: #f6c924; }
+  #hudTarget { position: fixed; top: calc(8px + env(safe-area-inset-top)); left: 50%;
+    transform: translateX(-50%); background: rgba(10,12,16,0.6); color: #fff;
+    border: 1px solid rgba(246,201,36,0.5); border-radius: 20px; padding: 6px 16px;
+    font-size: 14px; font-weight: 700; z-index: 21; pointer-events: none; white-space: nowrap; }
+  #hudTarget .n { color: #f6c924; }
+  #minimap { position: fixed; top: calc(8px + env(safe-area-inset-top)); right: 12px;
+    width: 150px; height: 150px; z-index: 22; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2); background: rgba(8,10,14,0.72); }
+  #say { position: fixed; left: 50%; bottom: 132px; transform: translateX(-50%);
+    max-width: 74vw; background: rgba(246,201,36,0.92); color: #16130a; border-radius: 14px;
+    padding: 9px 18px; font-size: 16px; font-weight: 800; z-index: 25; pointer-events: none;
+    display: none; box-shadow: 0 4px 18px rgba(0,0,0,0.4); }
+  #fx { position: fixed; inset: 0; z-index: 23; pointer-events: none; overflow: hidden; }
+  .fxfloat { position: absolute; font-weight: 900; font-size: 20px; color: #7CFC00;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.7); transition: transform 1.4s ease-out, opacity 1.4s; }
+  #brand { position: fixed; right: 14px; bottom: calc(10px + env(safe-area-inset-bottom));
+    font-size: 11px; letter-spacing: 3px; color: rgba(255,255,255,0.5); z-index: 20; pointer-events: none; }
+  #hudSpeed { position: fixed; left: 14px; bottom: calc(120px + env(safe-area-inset-bottom));
+    font-size: 15px; font-weight: 800; z-index: 20; pointer-events: none; }
+
+  /* ---------- touch controls ---------- */
+  .ctl { position: fixed; z-index: 30; border-radius: 50%;
+    background: rgba(255,255,255,0.10); border: 2px solid rgba(255,255,255,0.30);
+    color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    touch-action: none; }
+  .ctl:active, .ctl.on { background: rgba(246,201,36,0.45); border-color: #f6c924; }
+  #btnL { left: calc(18px + env(safe-area-inset-left)); bottom: calc(20px + env(safe-area-inset-bottom)); width: 84px; height: 84px; font-size: 30px; }
+  #btnR { left: calc(118px + env(safe-area-inset-left)); bottom: calc(20px + env(safe-area-inset-bottom)); width: 84px; height: 84px; font-size: 30px; }
+  #btnGas { right: calc(18px + env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); width: 92px; height: 92px; font-size: 17px; }
+  #btnBrake { right: calc(122px + env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); width: 74px; height: 74px; font-size: 14px; }
+  #btnHorn { right: calc(30px + env(safe-area-inset-right)); bottom: calc(126px + env(safe-area-inset-bottom)); width: 58px; height: 58px; font-size: 22px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <div id="hudTop" class="hud-el hidden">
+    <span class="chip" id="hudMoney">&#8358;0</span>
+    <span class="chip" id="hudPax">PAX <span class="n">0</span>/14</span>
+    <span class="chip" id="hudRating">&#9733; 5.0</span>
+  </div>
+  <div id="hudTarget" class="hidden">&#8594; <span class="n">YABA</span> · 0m</div>
+  <canvas id="minimap" class="hidden" width="150" height="150"></canvas>
+  <div id="say"></div>
+  <div id="fx"></div>
+  <div id="hudSpeed" class="hud-el hidden">0 km/h</div>
+  <div id="brand">MSGAMES</div>
+
+  <div id="ctlL" class="ctl hidden">&#9664;</div>
+  <div id="ctlR" class="ctl hidden">&#9654;</div>
+  <div id="ctlGas" class="ctl hidden">GAS</div>
+  <div id="ctlBrake" class="ctl hidden">BRAKE</div>
+  <div id="ctlHorn" class="ctl hidden">&#9834;</div>
+
+  <div id="splash">
+    <div class="logo">MS<span>GAMES</span></div>
+    <div class="title">DANFO SIMULATOR</div>
+    <div class="sub">LAGOS RUSH HOUR</div>
+    <div class="bus"></div>
+    <div class="tap">TAP TO START</div>
+    <div class="cred">MSGAMES &copy; 2026 &middot; v1.0 &middot; msgames.nexus@gmail.com</div>
+  </div>
+
+  <script src="three.min.js"></script>
+  <script src="textures.js"></script>
+  <script src="models.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
